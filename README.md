@@ -9,7 +9,7 @@
   <p>🎉 <strong>Black Friday:</strong> 50% off Custom Voice Studio Pro (1 year) and Lifetime with code <code>BLACKFRIDAY50</code>, until 1 Dec, 23:59 UTC. <a href="https://localhost/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=black-friday-2026">See Pro →</a></p>
   <p>
     <a href="https://localhost/?utm_source=github&utm_medium=readme&utm_campaign=project">Website</a> ·
-    <a href="https://github.com/oxwhcul/custom-voicestudio/releases/latest">Download</a> ·
+    <a href="https://github.com/High-Risk-Org-Space/custom-voicestudio/releases/latest">Download</a> ·
     <a href="#get-started">Get started</a> ·
     <a href="#documentation">Docs</a> ·
     <a href="https://localhost/pro?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=project">Custom Voice Studio Pro</a> ·
@@ -162,7 +162,7 @@ brew install --cask debpalash/tap/voicestudio
 
 Download the DMG for your Mac, open it and drag Custom Voice Studio into Applications.
 
-[Download](https://github.com/oxwhcul/custom-voicestudio/releases/latest) · [Guide](docs/install/macos.md)
+[Download](https://github.com/High-Risk-Org-Space/custom-voicestudio/releases/latest) · [Guide](docs/install/macos.md)
 
 </details>
 
@@ -204,14 +204,14 @@ The app UI runs on Intel; connect it to a Custom Voice Studio backend on another
 irm https://localhost/install.ps1 | iex
 ```
 
-[Download the Windows installer](https://github.com/oxwhcul/custom-voicestudio/releases/latest) · [Guide](docs/install/windows.md) · [AMD ROCm](docs/install/windows-rocm.md)
+[Download the Windows installer](https://github.com/High-Risk-Org-Space/custom-voicestudio/releases/latest) · [Guide](docs/install/windows.md) · [AMD ROCm](docs/install/windows-rocm.md)
 
 <details>
 <summary>Windows on ARM · experimental</summary>
 
 Native app UI; the x64 Python backend runs under emulation on the CPU.
 
-[Download](https://github.com/oxwhcul/custom-voicestudio/releases/latest) · [Guide](docs/install/windows.md)
+[Download](https://github.com/High-Risk-Org-Space/custom-voicestudio/releases/latest) · [Guide](docs/install/windows.md)
 
 </details>
 
@@ -269,7 +269,7 @@ sudo pacman -U ./voicestudio-bin-*.pkg.tar.zst
 
 Download the `.deb` into the current folder, then install it:
 
-[Download](https://github.com/oxwhcul/custom-voicestudio/releases/latest)
+[Download](https://github.com/High-Risk-Org-Space/custom-voicestudio/releases/latest)
 
 ```sh
 sudo apt install ./Custom Voice Studio-*-linux-x64.deb
@@ -300,7 +300,7 @@ sudo snap connect voicestudio:audio-record
 
 Download the AppImage into the current folder, then launch it:
 
-[Download](https://github.com/oxwhcul/custom-voicestudio/releases/latest)
+[Download](https://github.com/High-Risk-Org-Space/custom-voicestudio/releases/latest)
 
 ```sh
 chmod +x Custom Voice Studio-*-linux-x64.AppImage
@@ -315,7 +315,7 @@ chmod +x Custom Voice Studio-*-linux-x64.AppImage
 Enter the repository’s FHS development environment, then run from source:
 
 ```sh
-git clone https://github.com/oxwhcul/custom-voicestudio.git
+git clone https://github.com/High-Risk-Org-Space/custom-voicestudio.git
 cd Custom Voice Studio
 nix develop .#fhs
 bun run dev
@@ -373,7 +373,7 @@ Open http://localhost:3900 and use the API key printed below.
 
 Android 10+ · Preview · On-device, offline after model download.
 
-[Download APK](https://github.com/oxwhcul/custom-voicestudio/releases/latest) · [Guide](docs/mobile.md#install)
+[Download APK](https://github.com/High-Risk-Org-Space/custom-voicestudio/releases/latest) · [Guide](docs/mobile.md#install)
 
 <details>
 <summary>F-Droid · Custom Voice Studio repository</summary>
@@ -394,7 +394,7 @@ https://debpalash.github.io/Custom Voice Studio/fdroid/repo
 Add this source in Obtainium, or import the provided configuration.
 
 ```text
-https://github.com/oxwhcul/custom-voicestudio
+https://github.com/High-Risk-Org-Space/custom-voicestudio
 ```
 
 [Import configuration](https://debpalash.github.io/Custom Voice Studio/obtainium.json)
@@ -425,13 +425,13 @@ iOS / iPadOS 17+ · Preview · On-device, offline after model download.
 
 Download the IPA and follow the signing and sideloading instructions.
 
-[Download](https://github.com/oxwhcul/custom-voicestudio/releases/latest) · [Guide](docs/mobile.md#install)
+[Download](https://github.com/High-Risk-Org-Space/custom-voicestudio/releases/latest) · [Guide](docs/mobile.md#install)
 
 </blockquote>
 
 </details>
 
-Desktop and phone installers are on the [latest release](https://github.com/oxwhcul/custom-voicestudio/releases/latest); Docker images come from GHCR. No GPU? The app is fully usable on the CPU, just slower. Native GGUF engines can also use Vulkan on AMD, Intel and NVIDIA GPUs; OmniVoice GGUF picks its GPU and model size automatically on Windows and Linux ([OmniVoice](docs/engines/omnivoice-gguf.md#vulkan-acceleration), [CosyVoice](docs/engines/cosyvoice-gguf.md)). Speed by engine and hardware: [performance](docs/performance.md).
+Desktop and phone installers are on the [latest release](https://github.com/High-Risk-Org-Space/custom-voicestudio/releases/latest); Docker images come from GHCR. No GPU? The app is fully usable on the CPU, just slower. Native GGUF engines can also use Vulkan on AMD, Intel and NVIDIA GPUs; OmniVoice GGUF picks its GPU and model size automatically on Windows and Linux ([OmniVoice](docs/engines/omnivoice-gguf.md#vulkan-acceleration), [CosyVoice](docs/engines/cosyvoice-gguf.md)). Speed by engine and hardware: [performance](docs/performance.md).
 
 
 ## Get started
@@ -448,13 +448,13 @@ curl -fsSL https://localhost/install | sh -s -- --uninstall       # remove the a
 ```
 
 If `localhost` is unreachable, run the script straight from the repository:
-`curl -fsSL https://raw.githubusercontent.com/oxwhcul/custom-voicestudio/main/scripts/install.sh | sh`.
+`curl -fsSL https://raw.githubusercontent.com/High-Risk-Org-Space/custom-voicestudio/main/scripts/install.sh | sh`.
 Prerequisites and behavior: [installer guide](docs/install/script.md).
 
 **From source**
 
 ```bash
-git clone https://github.com/oxwhcul/custom-voicestudio.git
+git clone https://github.com/High-Risk-Org-Space/custom-voicestudio.git
 cd Custom Voice Studio
 bun run dev
 ```
@@ -469,7 +469,7 @@ See [Electron setup](electron/README.md).
 
 ```text
 Install the Custom Voice Studio app on this device and verify it works, following
-https://github.com/oxwhcul/custom-voicestudio/blob/main/docs/install/agent.md
+https://github.com/High-Risk-Org-Space/custom-voicestudio/blob/main/docs/install/agent.md
 ```
 
 Upgrading from 0.5.3 or older (the Tauri app)? [Install the new app separately](docs/electron-migration.md).
@@ -489,7 +489,7 @@ Upgrading from 0.5.3 or older (the Tauri app)? [Install the new app separately](
 | Phone apps | [iOS and Android](docs/mobile.md) |
 | Development | [Contributing](.github/CONTRIBUTING.md) ([sign the CLA](.github/CONTRIBUTING.md#contribution-licensing) before your first PR) · [Changelog](CHANGELOG.md) · [Code signing policy](docs/code-signing-policy.md) |
 
-Agent skills: `npx skills add oxwhcul/custom-voicestudio` (**voicestudio** for audio work, **voicestudio-maintainer** for the repo).
+Agent skills: `npx skills add High-Risk-Org-Space/custom-voicestudio` (**voicestudio** for audio work, **voicestudio-maintainer** for the repo).
 
 
 
@@ -520,7 +520,7 @@ More projects: [debpalash](https://github.com/debpalash?tab=repositories) · [ve
 
 <a href="https://github.com/kevin9327"><img src="https://github.com/kevin9327.png?size=96" width="44" height="44" alt="@kevin9327" title="@kevin9327"></a> <a href="https://github.com/jaketame"><img src="https://github.com/jaketame.png?size=96" width="44" height="44" alt="@jaketame" title="@jaketame"></a> <a href="https://github.com/psiberfunk"><img src="https://github.com/psiberfunk.png?size=96" width="44" height="44" alt="@psiberfunk" title="@psiberfunk"></a> <a href="https://github.com/rudycelekli"><img src="https://github.com/rudycelekli.png?size=96" width="44" height="44" alt="@rudycelekli" title="@rudycelekli"></a> <a href="https://github.com/paoloantinori"><img src="https://github.com/paoloantinori.png?size=96" width="44" height="44" alt="@paoloantinori" title="@paoloantinori"></a> <a href="https://github.com/Chang-Jin-Lee"><img src="https://github.com/Chang-Jin-Lee.png?size=96" width="44" height="44" alt="@Chang-Jin-Lee" title="@Chang-Jin-Lee"></a> <a href="https://github.com/swadhinbiswas"><img src="https://github.com/swadhinbiswas.png?size=96" width="44" height="44" alt="@swadhinbiswas" title="@swadhinbiswas"></a> <a href="https://github.com/BichengWang"><img src="https://github.com/BichengWang.png?size=96" width="44" height="44" alt="@BichengWang" title="@BichengWang"></a> <a href="https://github.com/nirmalchatur"><img src="https://github.com/nirmalchatur.png?size=96" width="44" height="44" alt="@nirmalchatur" title="@nirmalchatur"></a> <a href="https://github.com/Shivendra-Coherent"><img src="https://github.com/Shivendra-Coherent.png?size=96" width="44" height="44" alt="@Shivendra-Coherent" title="@Shivendra-Coherent"></a> <a href="https://github.com/marreiradigital"><img src="https://github.com/marreiradigital.png?size=96" width="44" height="44" alt="@marreiradigital" title="@marreiradigital"></a> <a href="https://github.com/nvtoan0201-swe"><img src="https://github.com/nvtoan0201-swe.png?size=96" width="44" height="44" alt="@nvtoan0201-swe" title="@nvtoan0201-swe"></a>
 
-Thank you to everyone who sends code, reports, translations and ideas. [All contributors](https://github.com/oxwhcul/custom-voicestudio/graphs/contributors) · [Contribute](.github/CONTRIBUTING.md)
+Thank you to everyone who sends code, reports, translations and ideas. [All contributors](https://github.com/High-Risk-Org-Space/custom-voicestudio/graphs/contributors) · [Contribute](.github/CONTRIBUTING.md)
 
 ## License & responsible use
 

@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   fast-gate:
-    uses: oxwhcul/.github/.github/workflows/pr-fast.yml@main
+    uses: High-Risk-Org-Space/.github/.github/workflows/pr-fast.yml@main
     with:
       bun_version: "1.4.2"
       setup_cmd: "bun install --frozen-lockfile"
