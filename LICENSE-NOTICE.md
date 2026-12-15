@@ -109,6 +109,19 @@ redistributes the wheel itself (for example by bundling a preinstalled Python
 environment) takes on the GPL/LGPL notice and corresponding-source duties for
 those binaries; this installer does not redistribute them.
 
+Voice-gallery content is **not bundled in the installer** and is not part of
+this source tree (there is no gallery submodule). Pre-rendered voice previews,
+community gallery items, and dubbing demo clips are downloaded at runtime, only
+after the user opts in or opens the gallery, from the separate gallery content
+repository <https://github.com/debpalash/voicestudio-gallery> (formerly
+`omnivoice-gallery`). That repository's tooling and docs are MIT; each gallery
+item carries its own `license` field in its manifest (designed presets are
+OpenRAIL-M; community recorded voices are CC-BY-4.0 or as declared per item),
+and the app surfaces the per-item author and licence. Those terms govern the
+downloaded content; this application's AGPL-3.0 licence does not relicense it,
+and no gallery source needs to accompany the installer because none of it is
+conveyed with the installer.
+
 ### Reference
 
 The full canonical text of the GNU Affero General Public License, Version 3 is
