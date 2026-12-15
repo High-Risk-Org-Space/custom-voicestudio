@@ -109,6 +109,46 @@ redistributes the wheel itself (for example by bundling a preinstalled Python
 environment) takes on the GPL/LGPL notice and corresponding-source duties for
 those binaries; this installer does not redistribute them.
 
+Two further FFmpeg sources are likewise **not bundled in the installer**
+and are obtained only at runtime. (1) The locked `imageio-ffmpeg` 0.6.0
+wheel (a direct dependency in `pyproject.toml`, hash-pinned in `uv.lock`)
+is downloaded from PyPI (or a public PyPI file mirror) during first-run
+`uv sync`, like the PyAV wheel above; its Python wrapper is
+BSD-2-Clause, but the platform wheel also carries a static `ffmpeg`
+executable (no `ffprobe`), which the backend resolves via
+`imageio_ffmpeg.get_ffmpeg_exe()` and runs as a subprocess. (2) When no
+usable ffmpeg/ffprobe resolves, first-run setup (or the media-tools
+acquire action) downloads the pinned static ffmpeg/ffprobe 8.0 zip for
+the platform from `zackees/ffmpeg_bins` at commit
+`df95abcb0ce6efff710dda5ef28a2f6f1dc21493`, verifies its size and
+SHA-256 against constants in `backend/services/media_tools.py`, and
+extracts only the two executables into a user-writable data directory.
+Neither download is conveyed with the installer, so the conveyance
+duties for those binaries rest with their distributors; this notice
+records their terms and source pointers. FFmpeg itself is
+LGPL-2.1-or-later, but a build configured with `--enable-gpl` (as
+static builds carrying GPL codecs such as libx264/libx265 are) is
+GPL-2.0-or-later, `--enable-version3` upgrades that to
+GPL-3.0-or-later, and a `--enable-nonfree` build is not redistributable
+at all; the exact terms of a given binary are set by its build
+configuration, reported by `ffmpeg -version`. See
+<https://ffmpeg.org/legal.html> for the licence analysis, licence texts
+at <https://www.gnu.org/licenses/gpl-3.0.txt> and
+<https://www.gnu.org/licenses/lgpl-3.0.txt>, FFmpeg source at
+<https://ffmpeg.org/releases/> (8.0:
+<https://ffmpeg.org/releases/ffmpeg-8.0.tar.xz>), the `imageio-ffmpeg`
+project at <https://github.com/imageio/imageio-ffmpeg> (BSD-2-Clause
+wrapper; wheel binaries are upstream static builds pinned there), and
+the pinned `ffmpeg_bins` tree at
+<https://github.com/zackees/ffmpeg_bins/tree/df95abcb0ce6efff710dda5ef28a2f6f1dc21493/v8.0>.
+Anyone who redistributes either binary — for example by bundling a
+preinstalled Python environment containing the `imageio-ffmpeg` wheel,
+or by shipping the `ffmpeg_bins` executables inside an app bundle (the
+Mac App Store media staging in `scripts/stage_mas_media.py` is private
+validation only, marked not redistribution-approved) — takes on the
+GPL/LGPL notice and corresponding-source duties for the exact build
+shipped, and must first confirm that build is not `--enable-nonfree`.
+
 Voice-gallery content is **not bundled in the installer** and is not part of
 this source tree (there is no gallery submodule). Pre-rendered voice previews,
 community gallery items, and dubbing demo clips are downloaded at runtime, only
