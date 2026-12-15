@@ -86,10 +86,28 @@ The desktop's terminal command bundles a Python interpreter using PyInstaller
 (build pin in `electron/cli-bundle.mjs`). Interpreter and bootloader notices ship
 under `resources/cli/_internal/licenses` (`Contents/Resources` on macOS).
 
-The locked PyAV 15.1.0 wheels bundle FFmpeg and x264/x265 libraries. PyAV's source
-licence alone does not describe those binaries' terms. The
-[wheel audit](docs/licensing/pyav-15.1.0-audit.md) records their hashes, build flags,
-upstream licence-label patch, and unresolved redistribution requirements.
+The locked PyAV 15.1.0 wheel is **not bundled in the installer**. On first-run
+setup the app downloads it, hash-pinned by `uv.lock`, from PyPI (or a public
+PyPI file mirror) as a transitive dependency of faster-whisper. That wheel
+bundles FFmpeg 7.1.1 libraries plus x264 and x265 shared libraries; PyAV's own
+BSD-3-Clause licence does not describe those binaries' terms. The FFmpeg
+libraries report LGPL-3.0-or-later (`--enable-version3`); x264 and x265 are
+GPL-2.0-or-later, so the wheel's FFmpeg/codec combination is treated here as
+GPL-3.0-or-later, which combines with this AGPL-3.0 application under AGPL-3.0
+section 13. Corresponding source and build recipe for the exact binaries:
+PyAV 15.1.0 <https://github.com/PyAV-Org/PyAV/tree/v15.1.0>, build recipe
+<https://github.com/PyAV-Org/pyav-ffmpeg/tree/f665a9654da201e8d5c9ec2b7597ae90fbdedba5>,
+FFmpeg 7.1.1 <https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz>, x264 commit
+`32c3b801191522961102d4bea292cdb61068d0dd`
+<https://code.videolan.org/videolan/x264/-/archive/32c3b801191522961102d4bea292cdb61068d0dd/x264-32c3b801191522961102d4bea292cdb61068d0dd.tar.bz2>,
+x265 4.1 <https://bitbucket.org/multicoreware/x265_git/downloads/x265_4.1.tar.gz>.
+Licence texts: <https://www.gnu.org/licenses/gpl-3.0.txt> and
+<https://www.gnu.org/licenses/lgpl-3.0.txt>. The
+[wheel audit](docs/licensing/pyav-15.1.0-audit.md) records hashes, build flags,
+the upstream licence-label patch, and the distribution verdict. Anyone who
+redistributes the wheel itself (for example by bundling a preinstalled Python
+environment) takes on the GPL/LGPL notice and corresponding-source duties for
+those binaries; this installer does not redistribute them.
 
 ### Reference
 

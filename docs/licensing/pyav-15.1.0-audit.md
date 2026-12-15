@@ -47,10 +47,40 @@ python3.11 scripts/audit_pyav_wheels.py --cache-dir /tmp/pyav-audit-wheels --out
 The command downloads the seven pinned wheels (roughly 230 MB) on an empty cache; it does not install or execute them.
 A PyAV version or wheel-hash change requires another audit.
 
+## Verdict for the public AGPL desktop installer (2026-12-15)
+
+The wheel's FFmpeg/codec combination is treated as GPL-3.0-or-later: the
+FFmpeg libraries are LGPL-3.0-or-later (`--enable-version3`, shared linking)
+and x264 (commit `32c3b801191522961102d4bea292cdb61068d0dd`) and x265 4.1
+are GPL-2.0-or-later; the vendor patch that drops them from FFmpeg's GPL
+configure list changes the reported label, not their licences. GPL-2.0-or-later
+permits electing GPL-3.0, and GPL-3.0 work combines with this AGPL-3.0
+application under AGPL-3.0 section 13 (and GPL-3.0 section 13), so there is no
+licence-compatibility conflict for the open-source app.
+
+The Windows installer does not convey these binaries: the electron-builder
+`extraResources` set ships backend source, `pyproject.toml`, and `uv.lock`
+(plus three small pure-Python vendor wheels, none of them PyAV), and first-run
+setup downloads the hash-pinned PyAV wheel from PyPI or a public PyPI file
+mirror via `uv sync --frozen`. The GPL/LGPL conveyance duties for the wheel
+therefore rest with its distributor, not with this installer. As a notice and
+source pointer regardless, `LICENSE-NOTICE.md` (shipped in the installer) and
+the Windows release notes name the exact component versions, licences, and
+corresponding-source/build-recipe locations.
+
+This verdict flips if a build ever bundles the wheel, a preinstalled Python
+environment, or the codec libraries (portable bundle, Docker image, store
+runtime, or a closed-source Pro build), or mirrors the wheel on project
+infrastructure: that is conveyance, requiring licence texts, notices, and
+corresponding source for FFmpeg/x264/x265 with the binary, and a closed-source
+build could not use the GPL x264/x265 at all without separate commercial
+licences or an LGPL-only FFmpeg build without them. Codec patent licensing
+(H.264/HEVC) is separate from these copyright terms and is not assessed here.
+
 ## Remaining work
 
-Resolve the redistribution terms of the exact linked x264/x265 artifacts before
-using these wheels in Pro. Available implementation paths to assess include
+Before using these wheels in Pro, or in any bundled-runtime distribution,
+resolve the conveyance duties above. Available implementation paths include
 building audited wheels without those codecs, or documenting an applicable
 licensing route and its complete terms. No commercial exception has been
 obtained or assumed by this audit.
