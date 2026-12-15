@@ -52,6 +52,11 @@ jobs:
           files+=("SHA256SUMS.txt")
 
           {
+            echo "## Source and licences"
+            echo ""
+            echo "Application source for this build: https://github.com/${{ github.repository }}/tree/${{ github.sha }} (AGPL-3.0; licence and notices ship in the installer)."
+            echo "The installer does not bundle PyAV/FFmpeg/x264/x265; first-run setup downloads the hash-pinned PyAV 15.1.0 wheel from PyPI. Its FFmpeg 7.1.1 / x264 / x265 sources, licences, and build recipe are listed in LICENSE-NOTICE.md in the source tree above."
+            echo ""
             echo "## VirusTotal Scans (per file)"
             echo ""
             echo "| File | SHA-256 | VirusTotal Report |"
