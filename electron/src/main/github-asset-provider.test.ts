@@ -1,9 +1,13 @@
 import { describe, expect, test, vi } from 'vitest';
 import { GitHubAssetProvider, RELEASE_ASSET_API, releaseAssets } from './github-asset-provider';
+import {
+  UPDATE_RELEASE_ASSET_API_URL,
+  UPDATE_RELEASE_DOWNLOAD_URL,
+} from '../../../config/updater-repo.mjs';
 
 // The real electron-updater GenericProvider runs underneath; only the HTTP
 // executor is faked, so these requests are the ones electron-updater sends.
-const FEED = 'https://github.com/oxwhcul/VoiceStudio/releases/download/v0.5.9';
+const FEED = `${UPDATE_RELEASE_DOWNLOAD_URL}/v0.5.9`;
 const MANIFEST = [
   'version: 0.5.9',
   'files:',
@@ -89,6 +93,14 @@ describe('GitHub API asset-route update provider', () => {
     expect(String(missingManifest)).toContain(
       'does not publish electron-stable-darwin-arm64-mac.yml',
     );
+  });
+
+  test('uses the current repository release asset API endpoint', () => {
+    expect(RELEASE_ASSET_API).toBe(UPDATE_RELEASE_ASSET_API_URL);
+    expect(RELEASE_ASSET_API).toBe(
+      'https://api.github.com/repos/High-Risk-Org-Space/custom-voicestudio/releases/assets',
+    );
+    expect(RELEASE_ASSET_API).not.toContain('oxwhcul/VoiceStudio');
   });
 
   test('keeps only well-formed asset ids', () => {

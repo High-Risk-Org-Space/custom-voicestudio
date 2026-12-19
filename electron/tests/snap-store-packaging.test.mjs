@@ -3,6 +3,7 @@ import test from 'node:test';
 
 import config, { distributionPackaging } from '../electron-builder.config.mjs';
 import metadata from '../../store/metadata.json' with { type: 'json' };
+import { UPDATE_STABLE_FEED_URL } from '../../config/updater-repo.mjs';
 
 test('names direct downloads VoiceStudio-<version>-<os>-<arch> without an Electron label', () => {
   assert.equal(config.artifactName, 'VoiceStudio-${version}-${os}-${arch}.${ext}');
@@ -16,7 +17,7 @@ test('keeps direct Linux packaging and its updater unchanged', () => {
   assert.equal(packaging.snapcraft, undefined);
   assert.deepEqual(packaging.publish, {
     provider: 'generic',
-    url: 'https://github.com/oxwhcul/VoiceStudio/releases/latest/download',
+    url: UPDATE_STABLE_FEED_URL,
     channel: `electron-stable-${process.platform}-${process.arch}`,
     // GitHub release downloads reject multi-range requests; patch updates need single ranges.
     useMultipleRangeRequest: false,

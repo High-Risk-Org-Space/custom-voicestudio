@@ -17,6 +17,7 @@ import { signMasRuntime } from './mas-runtime-bundle.mjs';
 import { APP_ID, PRODUCT_NAME } from '../config/app-config.mjs';
 import { DISTRIBUTION_PROFILE, DISTRIBUTION_TARGET } from '../config/distributions.mjs';
 import { writeSupermetryConfig } from '../config/supermetry-app.mjs';
+import { UPDATE_STABLE_FEED_URL } from '../config/updater-repo.mjs';
 
 writeSupermetryConfig();
 
@@ -55,7 +56,7 @@ if (
 ) {
   throw new Error(`Unsupported Electron update channel: ${updateChannel}`);
 }
-const updateUrl = 'https://github.com/oxwhcul/VoiceStudio/releases/latest/download';
+const updateUrl = UPDATE_STABLE_FEED_URL;
 
 export function distributionPackaging(target = DISTRIBUTION_TARGET) {
   if (target === 'snap-store') {

@@ -98,6 +98,14 @@ import {
   updatePayloadExtension,
 } from './updater';
 import { GitHubAssetProvider } from './github-asset-provider';
+import {
+  UPDATE_LATEST_RELEASE_API_URL,
+  UPDATE_RELEASE_ASSET_API_URL,
+  UPDATE_RELEASE_DOWNLOAD_URL,
+  UPDATE_RELEASES_API_URL,
+  UPDATE_REPO_SLUG,
+  UPDATE_STABLE_FEED_URL,
+} from '../../../config/updater-repo.mjs';
 
 function emit(event: string, value?: unknown) {
   for (const listener of mocks.handlers.get(event) || []) listener(value);
@@ -134,7 +142,7 @@ describe('DesktopUpdater', () => {
     expect(mocks.autoUpdater.channel).toBe(`electron-stable-${process.platform}-${process.arch}`);
     expect(mocks.autoUpdater.setFeedURL).toHaveBeenLastCalledWith({
       provider: 'generic',
-      url: '',
+      url: UPDATE_STABLE_FEED_URL,
       channel: `electron-stable-${process.platform}-${process.arch}`,
       useMultipleRangeRequest: false,
     });
@@ -178,7 +186,7 @@ describe('DesktopUpdater', () => {
     expect(mocks.autoUpdater.channel).toBe(channel);
     expect(mocks.autoUpdater.setFeedURL).toHaveBeenLastCalledWith({
       provider: 'generic',
-      url: 'https://github.com/oxwhcul/VoiceStudio/releases/download/v0.5.7',
+      url: `${UPDATE_RELEASE_DOWNLOAD_URL}/v0.5.7`,
       channel,
       useMultipleRangeRequest: false,
     });
@@ -297,7 +305,7 @@ describe('DesktopUpdater', () => {
     expect(mocks.autoUpdater.channel).toBe(`electron-beta-${platform}-${arch}`);
     expect(mocks.autoUpdater.setFeedURL).toHaveBeenLastCalledWith({
       provider: 'generic',
-      url: 'https://github.com/oxwhcul/VoiceStudio/releases/download/v0.5.9-beta.10',
+      url: `${UPDATE_RELEASE_DOWNLOAD_URL}/v0.5.9-beta.10`,
       channel: `electron-beta-${platform}-${arch}`,
       useMultipleRangeRequest: false,
     });
@@ -321,7 +329,7 @@ describe('DesktopUpdater', () => {
       ),
     );
     expect(feed).toMatchObject({
-      url: 'https://github.com/oxwhcul/VoiceStudio/releases/download/v0.5.9',
+      url: `${UPDATE_RELEASE_DOWNLOAD_URL}/v0.5.9`,
       channel: `electron-stable-${process.platform}-${process.arch}`,
       tag: 'v0.5.9',
     });
@@ -631,7 +639,7 @@ describe('DesktopUpdater', () => {
       },
     ]);
     expect(fetcher).toHaveBeenCalledWith(
-      '',
+      UPDATE_RELEASES_API_URL,
       expect.objectContaining({
         headers: expect.objectContaining({ 'User-Agent': 'CustomVoiceStudio' }),
         signal: expect.any(AbortSignal),
@@ -716,13 +724,11 @@ describe('release-download outage fallback', () => {
     expect(mocks.autoUpdater.checkForUpdates).toHaveBeenCalledTimes(4);
     // One API request per fallback check.
     expect(feedFetcher).toHaveBeenCalledOnce();
-    expect(feedFetcher.mock.calls[0][0]).toBe(
-      '',
-    );
+    expect(feedFetcher.mock.calls[0][0]).toBe(UPDATE_LATEST_RELEASE_API_URL);
     expect(mocks.autoUpdater.setFeedURL).toHaveBeenLastCalledWith({
       provider: 'custom',
       updateProvider: GitHubAssetProvider,
-      url: 'https://github.com/oxwhcul/VoiceStudio/releases/download/v0.5.9',
+      url: `${UPDATE_RELEASE_DOWNLOAD_URL}/v0.5.9`,
       channel,
       assets: { [manifest]: 11, 'VoiceStudio-0.5.9.zip': 12 },
       payloadExtension: updatePayloadExtension(),
@@ -733,7 +739,7 @@ describe('release-download outage fallback', () => {
     await updater.check();
     expect(mocks.autoUpdater.setFeedURL).toHaveBeenLastCalledWith({
       provider: 'generic',
-      url: '',
+      url: UPDATE_STABLE_FEED_URL,
       channel,
       useMultipleRangeRequest: false,
     });
@@ -772,10 +778,26 @@ describe('release-download outage fallback', () => {
     expect(mocks.autoUpdater.setFeedURL).toHaveBeenLastCalledWith(
       expect.objectContaining({
         provider: 'custom',
-        url: 'https://github.com/oxwhcul/VoiceStudio/releases/download/v0.5.9-beta.1',
+        url: `${UPDATE_RELEASE_DOWNLOAD_URL}/v0.5.9-beta.1`,
         assets: { [beta]: 21 },
       }),
     );
+  });
+
+  test('targets the current repository with non-empty updater URLs', () => {
+    const urls = [
+      UPDATE_STABLE_FEED_URL,
+      UPDATE_RELEASE_DOWNLOAD_URL,
+      UPDATE_RELEASES_API_URL,
+      UPDATE_LATEST_RELEASE_API_URL,
+      UPDATE_RELEASE_ASSET_API_URL,
+    ];
+    expect(UPDATE_REPO_SLUG).toBe('High-Risk-Org-Space/custom-voicestudio');
+    for (const url of urls) {
+      expect(url.length).toBeGreaterThan(0);
+      expect(url).toContain(UPDATE_REPO_SLUG);
+      expect(url).not.toContain('oxwhcul/VoiceStudio');
+    }
   });
 
   test('a 504 download re-reads the offer through the asset route without leaving downloading', async () => {
