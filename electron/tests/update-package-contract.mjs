@@ -5,6 +5,11 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  UPDATE_RELEASE_DOWNLOAD_URL,
+  UPDATE_REPO_NAME,
+  UPDATE_REPO_OWNER,
+} from '../../config/updater-repo.mjs';
 
 const electronRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -134,7 +139,7 @@ if (platform === 'win32') {
   const updateRelease = channel.startsWith('electron-beta-') ? `v${version}` : 'latest';
   assert.equal(
     updateInfo,
-    `gh-releases-zsync|oxwhcul|VoiceStudio|${updateRelease}|VoiceStudio-*-linux-x64.AppImage.zsync`,
+    `gh-releases-zsync|${UPDATE_REPO_OWNER}|${UPDATE_REPO_NAME}|${updateRelease}|VoiceStudio-*-linux-x64.AppImage.zsync`,
     'External AppImage updaters follow the channel their image was built for',
   );
   const control = `${artifactPath}.zsync`;
@@ -142,7 +147,7 @@ if (platform === 'win32') {
   const header = readFileSync(control).subarray(0, 4096).toString('utf8');
   assert(
     header.includes(
-      `URL: https://github.com/oxwhcul/VoiceStudio/releases/download/v${expectedVersion}/${fileUrl}\n`,
+      `URL: ${UPDATE_RELEASE_DOWNLOAD_URL}/v${expectedVersion}/${fileUrl}\n`,
     ),
     'zsync downloads the matching release artifact',
   );

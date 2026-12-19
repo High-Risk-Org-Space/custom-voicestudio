@@ -7,6 +7,12 @@ import type { UpdateErrorKind, UpdateReleaseInfo, UpdateState } from '../preload
 import { isLiveWindow, sendToLiveWindow } from './window-safety';
 import { applicationUpdatesUnsupportedReason, CURRENT_DISTRIBUTION } from './distribution';
 import type { DistributionTarget } from '../../../config/distributions.mjs';
+import {
+  UPDATE_LATEST_RELEASE_API_URL,
+  UPDATE_RELEASE_DOWNLOAD_URL,
+  UPDATE_RELEASES_API_URL,
+  UPDATE_STABLE_FEED_URL,
+} from '../../../config/updater-repo.mjs';
 import { GitHubAssetProvider, releaseAssets, type ReleaseAssets } from './github-asset-provider';
 import { cleanInstalledUpdateDownload } from './updater-cache';
 
@@ -20,9 +26,9 @@ const { autoUpdater, CancellationToken } = updaterPackage;
 // `latest/download` never serves a prerelease, so Beta resolves its release
 // through the releases API (see resolveBetaFeed).
 export type UpdateChannel = 'stable' | 'beta';
-const STABLE_FEED = '';
-const RELEASES_API = '';
-const LATEST_RELEASE_API = '';
+const STABLE_FEED = UPDATE_STABLE_FEED_URL;
+const RELEASES_API = UPDATE_RELEASES_API_URL;
+const LATEST_RELEASE_API = UPDATE_LATEST_RELEASE_API_URL;
 const GITHUB_API_HEADERS = {
   Accept: 'application/vnd.github+json',
   'User-Agent': 'CustomVoiceStudio',
@@ -62,7 +68,7 @@ export function feedManifestName(
   return `${feedChannelName(platform, arch, distribution, channel)}${suffix}.yml`;
 }
 
-const RELEASE_DOWNLOAD = 'https://github.com/oxwhcul/VoiceStudio/releases/download';
+const RELEASE_DOWNLOAD = UPDATE_RELEASE_DOWNLOAD_URL;
 const RELEASE_TAG = /^v(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?$/;
 
 /** Orders `vX.Y.Z-beta.N` below `vX.Y.Z`, as semver does. */
@@ -302,9 +308,7 @@ export async function resolveUpdateFeedUrl(
   });
   const release = matchingReleases[0]?.release;
   if (!release) throw new Error(`No Microsoft Store update feed publishes ${manifest}`);
-  return `https://github.com/oxwhcul/VoiceStudio/releases/download/${encodeURIComponent(
-    release.tag_name as string,
-  )}`;
+  return `${RELEASE_DOWNLOAD}/${encodeURIComponent(release.tag_name as string)}`;
 }
 
 export const UPDATE_CHANNELS = {
