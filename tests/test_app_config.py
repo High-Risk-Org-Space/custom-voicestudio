@@ -37,6 +37,38 @@ def test_python_rejects_invalid_electron_proxy_ports() -> None:
         raise AssertionError(f"accepted invalid port layout: {ports}")
 
 
+def test_python_rejects_duplicate_ports() -> None:
+    from core.app_config import _validate_port_layout
+
+    for ports in ((3900, 3900, 3902), (3900, 3902, 3900), (3902, 3900, 3900)):
+        try:
+            _validate_port_layout(*ports)
+        except TypeError:
+            continue
+        raise AssertionError(f"accepted duplicate port layout: {ports}")
+
+
+def test_python_validates_required_ports_and_strings() -> None:
+    from core.app_config import _required_port, _required_string
+
+    assert _required_string("  VoiceStudio  ", "productName") == "VoiceStudio"
+    for bad_string in ("", "   ", None, 42):
+        try:
+            _required_string(bad_string, "productName")
+        except TypeError:
+            continue
+        raise AssertionError(f"accepted invalid manifest string: {bad_string!r}")
+
+    assert _required_port(1, "backend") == 1
+    assert _required_port(65535, "backend") == 65535
+    for bad_port in (True, False, 0, -1, 65536, 3900.0, "3900", None):
+        try:
+            _required_port(bad_port, "backend")
+        except TypeError:
+            continue
+        raise AssertionError(f"accepted invalid manifest port: {bad_port!r}")
+
+
 def test_active_launchers_do_not_mirror_default_port_literals() -> None:
     active_files = (
         "electron/electron.vite.config.ts",
