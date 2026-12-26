@@ -119,8 +119,9 @@ class IsolationTests(unittest.TestCase):
         self.assertEqual(f'Bearer {client.remote.key}'.encode('latin-1'), b'Bearer ' + key.encode())
 
     def test_unsafe_urls_and_credential_transports(self):
-        for url in ['file:///etc/passwd', 'http://user:password@host', 'http://host?token=x',
-                    'http://host/#secret', 'http://host:0', 'http://host:99999', 'http://host/\n']:
+        for url in ['file:///etc/passwd', 'http://user:password@host', 'http://@host', 'https://:@host',
+                    'http://host?token=x', 'http://host?', 'http://host/#secret', 'http://host#',
+                    'http://host:0', 'http://host:99999', 'http://host/\n']:
             with self.subTest(url=url), self.assertRaises(CLIError):
                 normalize_url(url)
         with self.assertRaisesRegex(CLIError, 'HTTPS'):
@@ -167,6 +168,12 @@ class IsolationTests(unittest.TestCase):
     def test_redaction_covers_the_normalized_bom_key(self):
         output = scrub('backend echoed key-123 in its error', ['﻿key-123\n'])
         self.assertNotIn('key-123', output)
+
+    def test_userinfo_redaction_handles_at_sign_and_query_boundary(self):
+        self.assertEqual(scrub('https://user:p@ss@host/api'), 'https://[redacted]@host/api')
+        self.assertEqual(scrub('HTTPS://user:pw@host/api'), 'HTTPS://[redacted]@host/api')
+        self.assertEqual(scrub('https://host/@handle'), 'https://host/@handle')
+        self.assertEqual(scrub('https://host?email=a@b.com'), 'https://host?email=a@b.com')
 
     def test_parser_failures_are_structured(self):
         for args in [['speak'], ['engines', 'list', '--type', 'wrong'],
