@@ -61,7 +61,7 @@ def normalize_url(value: str) -> str:
     except (ValueError, TypeError) as exc:
         raise CLIError('usage_error', 'Invalid backend URL', exit_code=2) from exc
     if (url.scheme not in {'http', 'https'} or not url.hostname or
-            url.username or url.password or url.query or url.fragment or
+            '@' in url.netloc or '?' in value or '#' in value or
             any(ord(c) < 33 for c in value)):
         raise CLIError('usage_error', 'Use an http(s) backend URL without credentials, query or fragment', exit_code=2)
     if port == 0:

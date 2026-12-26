@@ -19,7 +19,7 @@ def scrub(value: str, secrets=()) -> str:
             if form:
                 value = value.replace(form, '[redacted]')
     value = re.sub(r'(?i)(bearer\s+)[^\s"<>]+', r'\1[redacted]', value)
-    value = re.sub(r'(https?://)[^/\s@]+@', r'\1[redacted]@', value)
+    value = re.sub(r'(?i)(https?://)[^\s/?#"\\]+@', r'\1[redacted]@', value)
     value = re.sub(r'(?i)((?:api_key|token|password|pin)=)[^&\s]+', r'\1[redacted]', value)
     value = re.sub(r'(?i)("(?:api_key|token|password|access_token|refresh_token)"\s*:\s*)"(?:[^"\\]|\\.)*"',
                    r'\1"[redacted]"', value)
