@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   build-windows:
@@ -73,6 +74,7 @@ jobs:
       - name: Upload Windows installer artifact
         uses: actions/upload-artifact@v4
         with:
+          retention-days: 3
           name: custom-voicestudio-win-x64
           path: |
             electron/release/*.exe
@@ -99,3 +101,10 @@ jobs:
             --title "$TAG" \
             --notes-file /tmp/release_notes.md \
             --target "${{ github.sha }}"
+      - name: Delete this run's artifacts (release published)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ids=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" -q '.artifacts[].id' 2>&1) || { echo "::warning::artifact cleanup: could not list artifacts: $ids"; exit 0; }
+          for id in $ids; do
+            if gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" >/dev/null 2>&1; then echo "deleted artifact $id"; else echo "::warning::artifact cleanup: failed to delete artifact $id"; fi
+          done
