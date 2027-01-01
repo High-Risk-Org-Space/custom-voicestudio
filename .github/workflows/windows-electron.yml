@@ -71,18 +71,6 @@ jobs:
             echo "| \`$f\` | \`$sha\` | https://www.virustotal.com/gui/file/$sha |" >> /tmp/release_notes.md
           done
 
-      - name: Upload Windows installer artifact
-        uses: actions/upload-artifact@v4
-        with:
-          retention-days: 3
-          name: custom-voicestudio-win-x64
-          path: |
-            electron/release/*.exe
-            electron/release/*.blockmap
-            electron/release/latest*.yml
-            electron/release/SHA256SUMS.txt
-          if-no-files-found: error
-
       - name: Publish GitHub Release
         shell: bash
         env:
