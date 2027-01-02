@@ -16,6 +16,7 @@ def test_valid_public_api_base_accepts_http_urls():
     assert is_valid_public_api_base("https://api.example.com")
     assert is_valid_public_api_base("http://10.0.0.5:3900")
     assert is_valid_public_api_base("https://voice.example.com/api")
+    assert is_valid_public_api_base("https://[::1]:3900")
 
 
 def test_valid_public_api_base_rejects_unsafe_or_empty():
@@ -25,6 +26,15 @@ def test_valid_public_api_base_rejects_unsafe_or_empty():
     # No script breakout possible — angle brackets / quotes are rejected.
     assert not is_valid_public_api_base('https://x"</script><script>evil()')
     assert not is_valid_public_api_base("https://x</script>")
+    # Trailing newline must not sneak past regex end anchor.
+    assert not is_valid_public_api_base("https://api.example.com\n")
+    # Authority values interpolated into connect-src must not inject CSP delimiters.
+    assert not is_valid_public_api_base("https://api.example.com;script-src")
+    assert not is_valid_public_api_base("https://api.example.com,default-src")
+    # Empty host and malformed/out-of-range ports are rejected.
+    assert not is_valid_public_api_base("https://:3900")
+    assert not is_valid_public_api_base("https://api.example.com:notaport")
+    assert not is_valid_public_api_base("https://api.example.com:99999")
 
 
 def test_inject_api_base_into_head():

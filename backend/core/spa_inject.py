@@ -87,13 +87,21 @@ def web_ui_missing_body(accept: str) -> tuple[str, str]:
 
 # Operator-controlled value, but validate to a plain http(s) URL with no
 # whitespace, quotes, or angle brackets so it can never break out of the
-# injected <script> element.
-_URL_RE = re.compile(r"^https?://[^\s<>\"']+$")
+# injected <script> element, and no CSP delimiters in the authority injected
+# into connect-src.
+_URL_RE = re.compile(r"https?://[^\s<>\"']+")
 
 
 def is_valid_public_api_base(value: str) -> bool:
     """True if `value` is a safe http(s) URL we can inject into HTML."""
-    return bool(value) and bool(_URL_RE.match(value))
+    if not value or not _URL_RE.fullmatch(value):
+        return False
+    try:
+        parsed = urlsplit(value)
+        _ = parsed.port
+    except ValueError:
+        return False
+    return bool(parsed.hostname) and ";" not in parsed.netloc and "," not in parsed.netloc
 
 
 def inject_api_base(html_doc: str, api_base: str) -> str:
