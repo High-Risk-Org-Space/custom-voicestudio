@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import math
 import os
 import sys
 import threading
@@ -24,9 +25,10 @@ _POLL_S = 1.0
 
 def stall_threshold() -> float:
     try:
-        return float(os.environ.get("OMNIVOICE_LOOP_STALL_S", _DEFAULT_THRESHOLD_S))
+        value = float(os.environ.get("OMNIVOICE_LOOP_STALL_S", _DEFAULT_THRESHOLD_S))
     except ValueError:
         return _DEFAULT_THRESHOLD_S
+    return value if math.isfinite(value) else _DEFAULT_THRESHOLD_S
 
 
 def start_loop_stall_monitor(
@@ -38,7 +40,7 @@ def start_loop_stall_monitor(
 ) -> threading.Event | None:
     """Start the monitor; returns its stop event, or None when disabled."""
     limit = stall_threshold() if threshold is None else threshold
-    if limit <= 0:
+    if not math.isfinite(limit) or limit <= 0:
         return None
     loop = loop or asyncio.get_running_loop()
     stop = threading.Event()
